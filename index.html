@@ -18,7 +18,8 @@
 html{overscroll-behavior:none;overflow-x:clip}
 body{margin:0;background:#f4f2fa;color:#1b1e33;font-family:'M PLUS Rounded 1c',system-ui,-apple-system,'Hiragino Maru Gothic ProN',sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip;max-width:100%}
 main{max-width:760px;margin:0 auto;padding:8px 10px 120px}
-.appbar{position:sticky;top:8px;background:#171c33;color:#fff;border-radius:20px;padding:16px;z-index:5;box-shadow:0 4px 16px rgba(23,28,51,.25)}
+.appbar{position:sticky;top:8px;background:#171c33;color:#fff;border-radius:20px;padding:16px 52px 16px 16px;z-index:5;box-shadow:0 4px 16px rgba(23,28,51,.25)}
+.appbar-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
 h1{font-family:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;font-size:20px;margin:0 0 4px}
 .sub{color:#c9cce4;font-size:13px;margin:0}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:4px;background:#171c33;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
@@ -58,7 +59,7 @@ button:active{transform:scale(.93);transition-duration:.05s}
 </head>
 <body>
 <main>
-<header class="appbar">
+<header class="appbar" id="appbar"><button type="button" class="appbar-close" id="appbar-close" aria-label="上の案内を閉じる">×</button>
 <h1>プライズ・ガチャ情報</h1>
 <p class="sub">2026/12/17 時点の新作情報です。「気になる！」と「もう見た」は、開いた人の端末の中だけに保存されます。「Discordで共有」を押すと商品画像がコピーされ、共有先のDiscordスレッドが開くので、そこへ貼り付けてください。ブラウザの共有／メニューから「ホーム画面に追加」すると、アプリのように全画面で開けます。</p>
 </header>
@@ -170,6 +171,9 @@ function render() {
 }
 document.querySelectorAll('.tab').forEach(function (b) { b.addEventListener('click', function () { tab = b.getAttribute('data-kind'); render(); }); });
 document.getElementById('restore-all').addEventListener('click', function () { seens = []; saveSeens(); render(); });
+var appbar = document.getElementById('appbar');
+try { if (localStorage.getItem('pg-intro-hidden-v1') === '1') appbar.style.display = 'none'; } catch (e) {}
+document.getElementById('appbar-close').addEventListener('click', function () { appbar.style.display = 'none'; try { localStorage.setItem('pg-intro-hidden-v1', '1'); } catch (e) {} });
 render();</script>
 </body>
 </html>
